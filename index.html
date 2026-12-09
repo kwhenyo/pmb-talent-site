@@ -23,7 +23,11 @@
 </head>
 <body>
 <style>
-  /* Committed black-and-gold identity with a PMB blue accent (from PMB's ad palette) — same in every viewer theme, by design. */
+  /* Hallmark · checked: 2026-12-09 · genre: editorial (inferred)
+   * floor: 0 FAIL · fixed: 19, 34, 40, 41, 48, 54, 63, 67 · structural: printed (44c, 58, 59, 77, 78)
+   * waive 49b: a phone number, an email and a URL cannot shorten at 320px; the contact rows stack instead
+   * built: the project · redesign: polish · v2.0.0 */
+  /* Committed black-and-gold identity with a PMB blue accent (from PMB's ad palette), same in every viewer theme, by design. */
   :root{
     --ink:#f4ecd8;
     --ink-soft:#b3a683;
@@ -39,22 +43,27 @@
     --blue-bright:#5AAEF2;
     --on-blue:#04121f;
     --nav-h:64px;
+    --font-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --font-display:"Fraunces", Georgia, serif;
+    --font-mono:"IBM Plex Mono", ui-monospace, monospace;
+    --field-edge:#8a7d5c;
     color-scheme:dark;
   }
 
   *{box-sizing:border-box;}
+  html,body{overflow-x:clip;}
   body{
     margin:0;
     background:var(--paper);
     color:var(--ink);
-    font-family:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    font-family:var(--font-body);
     padding-left:max(20px, env(safe-area-inset-left,0px));
     padding-right:max(20px, env(safe-area-inset-right,0px));
     -webkit-font-smoothing:antialiased;
   }
   .wrap{max-width:1080px;margin:0 auto;}
   h1,h2,h3{
-    font-family:"Fraunces", Georgia, serif;
+    font-family:var(--font-display);
     font-weight:600;
     line-height:1.08;
     letter-spacing:-0.01em;
@@ -63,26 +72,13 @@
   }
   p{line-height:1.6;color:var(--ink-soft);margin:0;}
   a{color:inherit;}
-  .skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--gold);color:#0a0908;padding:10px 16px;border-radius:6px;font-weight:600;text-decoration:none;}
+  .skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--gold);color:var(--paper);padding:12px 16px;border-radius:6px;font-weight:600;text-decoration:none;}
   .skip-link:focus{left:16px;}
   a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px;}
   .privacy{margin-top:10px;font-size:13px;color:var(--ink-soft);max-width:70ch;}
   .privacy summary{cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
   .privacy p{margin-top:8px;line-height:1.6;}
-  .mono{font-family:"IBM Plex Mono", ui-monospace, monospace;}
-  .eyebrow{
-    font-family:"IBM Plex Mono", monospace;
-    font-size:12px;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color:var(--gold-bright);
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-  }
-  .eyebrow.pill{background:var(--blue);color:var(--on-blue);padding:6px 12px;border-radius:2px;font-weight:600;}
-  .eyebrow.pill::before{display:none;}
-  .eyebrow::before{content:"";width:16px;height:1px;background:var(--gold-bright);display:inline-block;}
+  .mono{font-family:var(--font-mono);}
 
   /* ---- nav ---- */
   header.site{
@@ -101,35 +97,37 @@
     justify-content:space-between;
     gap:16px;
   }
-  .brand{display:flex;align-items:center;gap:10px;font-family:"Fraunces",serif;font-weight:600;font-size:17px;white-space:nowrap;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:600;font-size:17px;white-space:nowrap;}
   .brand .mark{
     width:30px;height:30px;border-radius:7px;
     background:var(--gold);color:var(--on-gold);
     display:flex;align-items:center;justify-content:center;
-    font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;letter-spacing:-0.03em;
+    font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:-0.03em;
     flex:none;
   }
   .brand img{height:36px;width:auto;display:block;}
   @media (max-width:420px){.brand img{height:30px;}}
   .foot-logo{flex-basis:100%;margin-bottom:6px;}
   .foot-logo img{width:260px;max-width:100%;height:auto;display:block;}
-  .navlinks{display:flex;gap:22px;font-size:14px;align-items:center;}
+  .navlinks{display:flex;gap:24px;white-space:nowrap;font-size:14px;align-items:center;}
   .navlinks a:not(.btn){text-decoration:none;color:var(--ink-soft);}
   .navlinks a:not(.btn):hover{color:var(--ink);}
   .btn{
     display:inline-flex;align-items:center;gap:8px;
-    padding:10px 18px;border-radius:3px;
+    padding:12px 20px;min-height:44px;border-radius:3px;
     font-size:14px;font-weight:600;text-decoration:none;
     border:1px solid transparent;
     white-space:nowrap;
   }
+  .btn:active{transform:translateY(1px);}
+  .btn:disabled,.btn[aria-disabled="true"]{opacity:.6;cursor:not-allowed;}
   .btn-primary{background:var(--gold);color:var(--on-gold);}
   .btn-primary:hover{background:var(--gold-bright);}
   .btn-blue{background:var(--blue);color:var(--on-blue);}
   .btn-blue:hover{background:var(--blue-bright);}
   .btn-ghost{border-color:var(--line);color:var(--ink);}
   .btn-ghost:hover{border-color:var(--gold);color:var(--gold-bright);}
-  @media (max-width:720px){
+  @media (max-width:900px){
     .navlinks a:not(.btn){display:none;}
   }
 
@@ -149,21 +147,23 @@
     padding:14px 0;border-bottom:1px solid var(--line);
     gap:12px;
   }
-  .stat .n{font-family:"Fraunces",serif;font-size:26px;color:var(--gold-bright);}
+  .stat .n{font-family:var(--font-display);font-variant-numeric:tabular-nums;font-size:26px;color:var(--gold-bright);}
   .stat .l{font-size:12px;color:var(--ink-soft);text-align:right;max-width:22ch;}
 
   /* ---- section scaffolding ---- */
   section{padding:64px 0;border-top:1px solid var(--line);}
   .section-head{display:grid;grid-template-columns:220px 1fr;gap:32px;margin-bottom:36px;}
   @media (max-width:720px){.section-head{grid-template-columns:1fr;gap:12px;}}
+  .section-head > div{grid-column:2;}
+  @media (max-width:720px){.section-head > div{grid-column:1;}}
   .section-head h2{font-size:clamp(24px,3.4vw,32px);}
   .section-head .desc{max-width:52ch;}
-  .band-gold{background:var(--paper-raised);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);}
+  .band-gold{background:var(--paper-raised);color:var(--ink);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);}
 
   /* ---- about ---- */
   .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;}
   .badge{
-    font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:0.04em;
+    font-family:var(--font-body);font-size:13px;
     border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink-soft);
   }
 
@@ -171,19 +171,15 @@
   .service-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
   @media (max-width:720px){.service-list{grid-template-columns:1fr;}}
   .service{background:var(--paper);padding:26px;display:flex;flex-direction:column;gap:10px;}
-  .service .idx{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--blue-bright);}
   .service h3{font-size:19px;}
 
   /* ---- industries ledger ---- */
   .ledger{border-top:1px solid var(--line);}
   .ledger-row{
-    display:grid;grid-template-columns:28px 200px 1fr;gap:20px;
+    display:grid;grid-template-columns:200px 1fr;gap:20px;
     padding:18px 0;border-bottom:1px solid var(--line);align-items:start;
   }
-  @media (max-width:640px){.ledger-row{grid-template-columns:24px 1fr;}
-    .ledger-row .lgloss{grid-column:2;}
-  }
-  .ledger-row .num{font-family:"IBM Plex Mono",monospace;color:var(--blue-bright);font-size:13px;}
+  @media (max-width:640px){.ledger-row{grid-template-columns:1fr;gap:8px;}}
   .ledger-row h3{font-size:18px;}
   .ledger-row .lgloss{font-size:14.5px;}
 
@@ -198,15 +194,15 @@
   /* ---- roles ---- */
   .role-table{width:100%;border-collapse:collapse;}
   .role-table th{
-    text-align:left;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:0.08em;
-    text-transform:uppercase;color:var(--ink-soft);font-weight:500;
+    text-align:left;font-family:var(--font-body);font-size:13px;
+    color:var(--ink-soft);font-weight:500;
     padding:0 0 10px;border-bottom:1px solid var(--line);
   }
   .role-table td{padding:16px 12px 16px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:14.5px;}
   .role-table tr td:first-child{padding-left:0;}
   .role-title{font-weight:600;}
   .tag{
-    display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;
+    display:inline-block;font-family:var(--font-body);font-size:12px;
     padding:3px 9px;border-radius:999px;background:var(--paper-raised);color:var(--ink-soft);
     border:1px solid var(--line);white-space:nowrap;
   }
@@ -221,9 +217,10 @@
   @media (max-width:720px){.contact-grid{grid-template-columns:1fr;}}
   .contact-line{
     display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);
-    font-size:15px;gap:12px;
+    font-size:15px;gap:4px 12px;flex-wrap:wrap;
   }
-  .contact-line .k{color:var(--ink-soft);font-size:13px;font-family:"IBM Plex Mono",monospace;}
+  .contact-line a{overflow-wrap:anywhere;}
+  .contact-line .k{color:var(--ink-soft);font-size:13px;font-family:var(--font-body);}
   .contact-line a{text-decoration:none;font-weight:600;}
   .contact-line a:hover{color:var(--blue-bright);}
 
@@ -235,8 +232,8 @@
   .field label{font-size:13px;font-weight:600;color:var(--ink-soft);}
   .field .opt{font-weight:400;opacity:0.85;}
   .field input,.field select,.field textarea{
-    background:var(--paper-raised);border:1px solid var(--line);color:var(--ink);
-    padding:11px 12px;border-radius:3px;font:inherit;font-size:14.5px;
+    background:var(--paper-raised);border:1px solid var(--field-edge);color:var(--ink);
+    padding:11px 12px;min-height:44px;caret-color:var(--gold-bright);border-radius:3px;font:inherit;font-size:14.5px;
   }
   .field textarea{resize:vertical;min-height:96px;}
   .field input:focus,.field select:focus,.field textarea:focus{
@@ -273,33 +270,31 @@
   <section class="hero" style="border-top:none;">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow pill">Minority-Owned Staffing Partner</span>
         <h1>Talent, placed<br>with intention.</h1>
-        <p class="lede">PMB Talent Partners builds direct hire, contract, and contract-to-hire staffing solutions across healthcare, professional and customer service, engineering and IT, manufacturing, and construction — matching skilled people to the employers who need them, with diversity and inclusion built into every placement.</p>
+        <p class="lede">PMB Talent Partners is a minority-owned staffing agency. We match skilled people to the employers who need them across healthcare, professional and customer service, engineering and IT, manufacturing, and construction, with diversity and inclusion built into every placement.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="https://www.careers-page.com/pmbtalent" target="_blank" rel="noopener">Browse open roles →</a>
+          <a class="btn btn-primary" href="https://www.careers-page.com/pmbtalent" target="_blank" rel="noopener">Browse open roles</a>
           <a class="btn btn-blue" href="#hire-form">Hire through PMB</a>
         </div>
       </div>
       <div class="stat-rail">
-        <div class="stat"><span class="n mono">05</span><span class="l">Industries Actively Staffed</span></div>
-        <div class="stat"><span class="n mono">Live</span><span class="l">Open Roles Updated on Our Careers Page</span></div>
-        <div class="stat"><span class="n mono">3</span><span class="l">Placement Models: Direct Hire, Contract, Contract-to-Hire</span></div>
+        <div class="stat"><span class="n">05</span><span class="l">Industries Actively Staffed</span></div>
+        <div class="stat"><span class="n">Live</span><span class="l">Open Roles Updated on Our Careers Page</span></div>
+        <div class="stat"><span class="n">3</span><span class="l">Placement Models: Direct Hire, Contract, Contract-to-Hire</span></div>
       </div>
     </div>
   </section>
 
   <section id="about" class="reveal">
     <div class="wrap section-head">
-      <span class="eyebrow">About</span>
-      <div>
+            <div>
         <h2>A staffing partner built on relationships, not requisitions.</h2>
-        <p class="desc" style="margin-top:16px;">PMB Talent Partners is a minority-owned staffing agency dedicated to promoting diversity and inclusion in every placement it makes. The goal is straightforward: become the go-to staffing partner in every market served, earned through client excellence and relationships built to last — not one-off fills.</p>
+        <p class="desc" style="margin-top:16px;">PMB Talent Partners is a minority-owned staffing agency dedicated to promoting diversity and inclusion in every placement it makes. The goal is straightforward: become the go-to staffing partner in every market served, earned through client excellence and relationships built to last, not one-off fills.</p>
         <div class="badge-row">
-          <span class="badge">MINORITY-OWNED BUSINESS</span>
-          <span class="badge">DIRECT HIRE</span>
-          <span class="badge">CONTRACT &amp; CONTRACT-TO-HIRE</span>
-          <span class="badge">D&amp;I FOCUSED</span>
+          <span class="badge">Minority-owned business</span>
+          <span class="badge">Direct hire</span>
+          <span class="badge">Contract and contract-to-hire</span>
+          <span class="badge">D&amp;I focused</span>
         </div>
       </div>
     </div>
@@ -308,30 +303,25 @@
   <section id="services" class="reveal">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Services</span>
-        <div>
+                <div>
           <h2>Four ways to bring on talent.</h2>
-          <p class="desc" style="margin-top:16px;">Every engagement is customized — whether the need is a single permanent hire or a project-based team.</p>
+          <p class="desc" style="margin-top:16px;">Every engagement is customized, whether the need is a single permanent hire or a project-based team.</p>
         </div>
       </div>
       <div class="service-list">
         <div class="service">
-          <span class="idx">01 / DIRECT HIRE</span>
           <h3>Direct Hire Placements</h3>
-          <p>Permanent, full-time placements sourced and vetted against your team's actual working needs — not just a job description.</p>
+          <p>Permanent, full-time placements sourced and vetted against your team’s actual working needs, not just a job description.</p>
         </div>
         <div class="service">
-          <span class="idx">02 / CONTRACT-TO-HIRE</span>
           <h3>Contract-to-Hire</h3>
           <p>A working trial period for both sides. Bring someone on under contract, convert to permanent once the fit is proven.</p>
         </div>
         <div class="service">
-          <span class="idx">03 / CONTRACT STAFFING</span>
           <h3>Contract Staffing</h3>
-          <p>Skilled talent for defined projects, seasonal surges, or coverage gaps — scaled up or down as the work requires.</p>
+          <p>Skilled talent for defined projects, seasonal surges, or coverage gaps, scaled up or down as the work requires.</p>
         </div>
         <div class="service">
-          <span class="idx">04 / CUSTOM SOLUTIONS</span>
           <h3>Customized Solutions</h3>
           <p>Permanent and project-based staffing plans built around a specific operation, shift pattern, or hiring timeline.</p>
         </div>
@@ -342,30 +332,29 @@
   <section id="industries" class="reveal">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Industries</span>
-        <div>
+                <div>
           <h2>Where PMB places talent.</h2>
         </div>
       </div>
       <div class="ledger">
         <div class="ledger-row">
-          <span class="num">01</span><h3>Healthcare</h3>
-          <p class="lgloss">Clinical, technical, and facility roles for providers who can't afford a slow hire.</p>
+          <h3>Healthcare</h3>
+          <p class="lgloss">Clinical, technical, and facility roles for providers who can’t afford a slow hire.</p>
         </div>
         <div class="ledger-row">
-          <span class="num">02</span><h3>Professional &amp; Customer Service</h3>
+          <h3>Professional &amp; Customer Service</h3>
           <p class="lgloss">Administrative, operations, customer service, and specialist roles supporting client-facing teams.</p>
         </div>
         <div class="ledger-row">
-          <span class="num">03</span><h3>Engineering &amp; IT</h3>
+          <h3>Engineering &amp; IT</h3>
           <p class="lgloss">Technical talent for infrastructure, systems, and engineering teams.</p>
         </div>
         <div class="ledger-row">
-          <span class="num">04</span><h3>Manufacturing</h3>
-          <p class="lgloss">Skilled trades and production leadership — from the floor to the plant manager's office.</p>
+          <h3>Manufacturing</h3>
+          <p class="lgloss">Skilled trades and production leadership, from the floor to the plant manager’s office.</p>
         </div>
         <div class="ledger-row">
-          <span class="num">05</span><h3>Construction</h3>
+          <h3>Construction</h3>
           <p class="lgloss">Field and project staffing matched to schedule, trade, and site requirements.</p>
         </div>
       </div>
@@ -375,14 +364,13 @@
   <section class="band-gold reveal">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">What guides the work</span>
-        <div><h2>Four commitments behind every placement.</h2></div>
+                <div><h2>Four commitments behind every placement.</h2></div>
       </div>
       <div class="values-grid">
         <div class="value"><h3>Exceed expectations</h3><p>Every search is measured against what the client actually needs, not just the fastest fill.</p></div>
-        <div class="value"><h3>Long-term relationships</h3><p>Built to outlast a single req — with candidates and client teams alike.</p></div>
+        <div class="value"><h3>Long-term relationships</h3><p>Built to outlast a single req, with candidates and client teams alike.</p></div>
         <div class="value"><h3>Mutual success</h3><p>A placement only counts as a win when it works for both sides of the desk.</p></div>
-        <div class="value"><h3>Diversity &amp; inclusion</h3><p>Not a policy on a page — a standard applied to how every search is run.</p></div>
+        <div class="value"><h3>Diversity &amp; inclusion</h3><p>Not a policy on a page: a standard applied to how every search is run.</p></div>
       </div>
     </div>
   </section>
@@ -390,11 +378,10 @@
   <section id="hire-form" class="reveal">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">For Employers</span>
-        <div>
+                <div>
           <h2>Tell us who you need to hire.</h2>
-          <p class="desc" style="margin-top:16px;">Share a few details about the role and we'll follow up with a search plan — usually within one business day.</p>
-          <p class="desc" style="margin-top:12px;font-size:15px;">Looking for work? This form is for employers. <a href="https://www.careers-page.com/pmbtalent" target="_blank" rel="noopener">Browse open roles and apply on our careers page →</a></p>
+          <p class="desc" style="margin-top:16px;">Share a few details about the role and we’ll follow up with a search plan, usually within one business day.</p>
+          <p class="desc" style="margin-top:12px;font-size:15px;">Looking for work? This form is for employers. <a href="https://www.careers-page.com/pmbtalent" target="_blank" rel="noopener">Browse open roles and apply on our careers page</a></p>
         </div>
       </div>
       <form id="employer-form" class="lead-form" action="https://formspree.io/f/mkjobwqk" method="POST" novalidate>
@@ -449,7 +436,7 @@
           <textarea id="lf-details" name="details" rows="4"></textarea>
         </div>
         <div class="form-foot">
-          <button class="btn btn-blue" type="submit">Send inquiry →</button>
+          <button class="btn btn-blue" type="submit">Send inquiry</button>
           <p class="form-note" id="lf-note" role="status" aria-live="polite">Your details go directly to PMB Talent Partners and are used only to respond to your inquiry. <a href="#privacy">Privacy notice</a>.</p>
         </div>
       </form>
@@ -459,10 +446,9 @@
   <section id="roles" class="reveal">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Open Roles</span>
-        <div>
+                <div>
           <h2>Currently hiring across our network.</h2>
-          <p class="desc" style="margin-top:16px;">A sample of active openings — the full, current list is kept live on our careers page.</p>
+          <p class="desc" style="margin-top:16px;">A sample of active openings. The full, current list is kept live on our careers page.</p>
         </div>
       </div>
       <table class="role-table">
@@ -488,8 +474,8 @@
         </tbody>
       </table>
       <div class="roles-more">
-        <p class="roles-note">Roles update continuously and are managed on our applicant tracking system — apply directly to see the complete, current list.</p>
-        <a class="btn btn-primary" href="https://www.careers-page.com/pmbtalent" target="_blank" rel="noopener">See all open roles →</a>
+        <p class="roles-note">Roles update continuously and are managed on our applicant tracking system. Apply directly to see the complete, current list.</p>
+        <a class="btn btn-primary" href="https://www.careers-page.com/pmbtalent" target="_blank" rel="noopener">See all open roles</a>
       </div>
     </div>
   </section>
@@ -497,15 +483,14 @@
   <section id="contact" class="reveal">
     <div class="wrap contact-grid">
       <div>
-        <span class="eyebrow">Contact</span>
-        <h2 style="margin-top:14px;">Hiring, or looking for your next role?</h2>
-        <p style="margin-top:16px;max-width:46ch;">Employers: tell us about the role and we'll put a search plan together. Candidates: browse open positions and apply directly — new roles are added regularly.</p>
+        <h2>Hiring, or looking for your next role?</h2>
+        <p style="margin-top:16px;max-width:46ch;">Employers: tell us about the role and we’ll put a search plan together. Candidates: browse open positions and apply directly. New roles are added regularly.</p>
       </div>
       <div>
-        <div class="contact-line"><span class="k">PHONE</span><a href="tel:+15854208599">+1 (585) 420-8599</a></div>
-        <div class="contact-line"><span class="k">EMAIL</span><a href="mailto:pbanahene@pmbtalent.com">pbanahene@pmbtalent.com</a></div>
-        <div class="contact-line"><span class="k">LINKEDIN</span><a href="https://www.linkedin.com/company/pmb-talent-partners/" target="_blank" rel="noopener">/company/pmb-talent-partners</a></div>
-        <div class="contact-line"><span class="k">OPEN ROLES</span><a href="https://www.careers-page.com/pmbtalent" target="_blank" rel="noopener">careers-page.com/pmbtalent</a></div>
+        <div class="contact-line"><span class="k">Phone</span><a href="tel:+15854208599">+1 (585) 420-8599</a></div>
+        <div class="contact-line"><span class="k">Email</span><a href="mailto:pbanahene@pmbtalent.com">pbanahene@pmbtalent.com</a></div>
+        <div class="contact-line"><span class="k">LinkedIn</span><a href="https://www.linkedin.com/company/pmb-talent-partners/" target="_blank" rel="noopener">/company/pmb-talent-partners</a></div>
+        <div class="contact-line"><span class="k">Open roles</span><a href="https://www.careers-page.com/pmbtalent" target="_blank" rel="noopener">careers-page.com/pmbtalent</a></div>
       </div>
     </div>
   </section>
@@ -514,7 +499,7 @@
 <footer class="wrap">
   <div class="foot-logo"><img src="pmb-logo-slogan.png" alt="PMB Talent Partners: Empowering your workforce, elevating your success" width="260" height="79" loading="lazy"></div>
   <span>© <span id="year">2026</span> PMB Talent Partners · Minority-Owned Business</span>
-  <span>Direct Hire · Contract · Contract-to-Hire</span>
+  <span>Direct hire, contract and contract-to-hire staffing</span>
   <p style="margin-top:10px;font-size:13px;max-width:70ch;">PMB Talent Partners is an Equal Opportunity Employer. All qualified applicants receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, age, disability, veteran status, or any other characteristic protected by law.</p>
   <details class="privacy" id="privacy">
     <summary>Privacy notice</summary>
@@ -539,7 +524,7 @@
         var btn = employerForm.querySelector('button[type="submit"]');
         var data = new FormData(employerForm);
         var company = (data.get('company') || '').toString().trim();
-        if(company){ data.set('_subject', 'New employer inquiry — ' + company); }
+        if(company){ data.set('_subject', 'New employer inquiry: ' + company); }
         if(data.get('email')){ data.set('_replyto', data.get('email')); }
         if(btn){ btn.disabled = true; btn.textContent = 'Sending…'; }
         if(note){ note.textContent = 'Sending your inquiry…'; }
@@ -553,7 +538,7 @@
           })
           .catch(function(){
             if(note){ note.innerHTML = 'Sorry, something went wrong. Please try again or email <a href="mailto:pbanahene@pmbtalent.com">pbanahene@pmbtalent.com</a>.'; }
-            if(btn){ btn.disabled = false; btn.textContent = 'Send inquiry →'; }
+            if(btn){ btn.disabled = false; btn.textContent = 'Send inquiry'; }
           });
       });
     }
