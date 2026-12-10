@@ -1,0 +1,12 @@
+.git
+.git/*
+.github
+.hallmark
+.assetsignore
+deploy.txt
+wrangler.toml
+wrangler.json
+wrangler.jsonc
+README.md
+.DS_Store
+node_modules
