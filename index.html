@@ -20,232 +20,10 @@
 </script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<style>
-  /* Hallmark · checked: 2026-12-09 · genre: editorial (inferred)
-   * floor: 0 FAIL · fixed: 19, 34, 40, 41, 48, 54, 63, 67 · structural: printed (44c, 58, 59, 77, 78)
-   * waive 49b: a phone number, an email and a URL cannot shorten at 320px; the contact rows stack instead
-   * built: the project · redesign: polish · v2.0.0 */
-  /* Committed black-and-gold identity with a PMB blue accent (from PMB's ad palette), same in every viewer theme, by design. */
-  :root{
-    --ink:#f4ecd8;
-    --ink-soft:#b3a683;
-    --paper:#0a0908;
-    --paper-raised:#171310;
-    --line:#453b23;
-    --gold:#c9a227;
-    --gold-bright:#e8c766;
-    --gold-deep:#8a6a12;
-    --white:#f8f6f0;
-    --on-gold:#1a1508;
-    --blue:#1E8FE8;
-    --blue-bright:#5AAEF2;
-    --on-blue:#04121f;
-    --nav-h:64px;
-    --font-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-    --font-display:"Fraunces", Georgia, serif;
-    --font-mono:"IBM Plex Mono", ui-monospace, monospace;
-    --field-edge:#8a7d5c;
-    color-scheme:dark;
-  }
 
-  *{box-sizing:border-box;}
-  html,body{overflow-x:clip;}
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:var(--font-body);
-    padding-left:max(20px, env(safe-area-inset-left,0px));
-    padding-right:max(20px, env(safe-area-inset-right,0px));
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:1080px;margin:0 auto;}
-  h1,h2,h3{
-    font-family:var(--font-display);
-    font-weight:600;
-    line-height:1.08;
-    letter-spacing:-0.01em;
-    text-wrap:balance;
-    margin:0;
-  }
-  p{line-height:1.6;color:var(--ink-soft);margin:0;}
-  a{color:inherit;}
-  .skip-link{position:fixed;left:-9999px;top:8px;z-index:100;background:var(--gold);color:var(--paper);padding:12px 16px;border-radius:6px;font-weight:600;text-decoration:none;}
-  .skip-link:focus{left:16px;}
-  a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px;}
-  .privacy{margin-top:10px;font-size:13px;color:var(--ink-soft);max-width:70ch;}
-  .privacy summary{cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
-  .privacy p{margin-top:8px;line-height:1.6;}
-  .mono{font-family:var(--font-mono);}
-
-  /* ---- nav ---- */
-  header.site{
-    position:sticky;
-    top:env(safe-area-inset-top,0px);
-    z-index:20;
-    background:color-mix(in srgb, var(--paper) 88%, transparent);
-    backdrop-filter:blur(10px);
-    border-bottom:2px solid var(--gold);
-    box-shadow:0 2px 0 var(--blue);
-  }
-  nav.wrap{
-    height:var(--nav-h);
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:16px;
-  }
-  .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:600;font-size:17px;white-space:nowrap;}
-  .brand .mark{
-    width:30px;height:30px;border-radius:7px;
-    background:var(--gold);color:var(--on-gold);
-    display:flex;align-items:center;justify-content:center;
-    font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:-0.03em;
-    flex:none;
-  }
-  .brand img{height:36px;width:auto;display:block;}
-  @media (max-width:420px){.brand img{height:30px;}}
-  .foot-logo{flex-basis:100%;margin-bottom:6px;}
-  .foot-logo img{width:260px;max-width:100%;height:auto;display:block;}
-  .navlinks{display:flex;gap:24px;white-space:nowrap;font-size:14px;align-items:center;}
-  .navlinks a:not(.btn){text-decoration:none;color:var(--ink-soft);}
-  .navlinks a:not(.btn):hover{color:var(--ink);}
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:12px 20px;min-height:44px;border-radius:3px;
-    font-size:14px;font-weight:600;text-decoration:none;
-    border:1px solid transparent;
-    white-space:nowrap;
-  }
-  .btn:active{transform:translateY(1px);}
-  .btn:disabled,.btn[aria-disabled="true"]{opacity:.6;cursor:not-allowed;}
-  .btn-primary{background:var(--gold);color:var(--on-gold);}
-  .btn-primary:hover{background:var(--gold-bright);}
-  .btn-blue{background:var(--blue);color:var(--on-blue);}
-  .btn-blue:hover{background:var(--blue-bright);}
-  .btn-ghost{border-color:var(--line);color:var(--ink);}
-  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-bright);}
-  @media (max-width:900px){
-    .navlinks a:not(.btn){display:none;}
-  }
-
-  /* ---- hero ---- */
-  .hero{padding:64px 0 48px;}
-  .hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end;}
-  @media (max-width:800px){.hero-grid{grid-template-columns:1fr;}}
-  .hero h1{font-size:clamp(34px,5.6vw,58px);margin-top:14px;}
-  .hero .lede{margin-top:18px;font-size:17px;max-width:46ch;}
-  .hero-cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;}
-  .stat-rail{
-    display:flex;flex-direction:column;gap:0;
-    border-top:1px solid var(--line);
-  }
-  .stat{
-    display:flex;justify-content:space-between;align-items:baseline;
-    padding:14px 0;border-bottom:1px solid var(--line);
-    gap:12px;
-  }
-  .stat .n{font-family:var(--font-display);font-variant-numeric:tabular-nums;font-size:26px;color:var(--gold-bright);}
-  .stat .l{font-size:12px;color:var(--ink-soft);text-align:right;max-width:22ch;}
-
-  /* ---- section scaffolding ---- */
-  section{padding:64px 0;border-top:1px solid var(--line);}
-  .section-head{display:grid;grid-template-columns:220px 1fr;gap:32px;margin-bottom:36px;}
-  @media (max-width:720px){.section-head{grid-template-columns:1fr;gap:12px;}}
-  .section-head > div{grid-column:2;}
-  @media (max-width:720px){.section-head > div{grid-column:1;}}
-  .section-head h2{font-size:clamp(24px,3.4vw,32px);}
-  .section-head .desc{max-width:52ch;}
-  .band-gold{background:var(--paper-raised);color:var(--ink);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);}
-
-  /* ---- about ---- */
-  .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;}
-  .badge{
-    font-family:var(--font-body);font-size:13px;
-    border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink-soft);
-  }
-
-  /* ---- services ---- */
-  .service-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
-  @media (max-width:720px){.service-list{grid-template-columns:1fr;}}
-  .service{background:var(--paper);padding:26px;display:flex;flex-direction:column;gap:10px;}
-  .service h3{font-size:19px;}
-
-  /* ---- industries ledger ---- */
-  .ledger{border-top:1px solid var(--line);}
-  .ledger-row{
-    display:grid;grid-template-columns:200px 1fr;gap:20px;
-    padding:18px 0;border-bottom:1px solid var(--line);align-items:start;
-  }
-  @media (max-width:640px){.ledger-row{grid-template-columns:1fr;gap:8px;}}
-  .ledger-row h3{font-size:18px;}
-  .ledger-row .lgloss{font-size:14.5px;}
-
-  /* ---- values ---- */
-  .values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
-  @media (max-width:800px){.values-grid{grid-template-columns:repeat(2,1fr);}}
-  @media (max-width:460px){.values-grid{grid-template-columns:1fr;}}
-  .value{border-top:2px solid var(--gold);padding-top:14px;}
-  .value h3{font-size:16px;color:var(--ink);}
-  .value p{font-size:13.5px;}
-
-  /* ---- roles ---- */
-  .role-table{width:100%;border-collapse:collapse;}
-  .role-table th{
-    text-align:left;font-family:var(--font-body);font-size:13px;
-    color:var(--ink-soft);font-weight:500;
-    padding:0 0 10px;border-bottom:1px solid var(--line);
-  }
-  .role-table td{padding:16px 12px 16px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:14.5px;}
-  .role-table tr td:first-child{padding-left:0;}
-  .role-title{font-weight:600;}
-  .tag{
-    display:inline-block;font-family:var(--font-body);font-size:12px;
-    padding:3px 9px;border-radius:999px;background:var(--paper-raised);color:var(--ink-soft);
-    border:1px solid var(--line);white-space:nowrap;
-  }
-  .roles-more{
-    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
-    margin-top:24px;padding-top:20px;border-top:1px dashed var(--line);
-  }
-  .roles-note{font-size:13px;max-width:44ch;}
-
-  /* ---- contact ---- */
-  .contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;}
-  @media (max-width:720px){.contact-grid{grid-template-columns:1fr;}}
-  .contact-line{
-    display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);
-    font-size:15px;gap:4px 12px;flex-wrap:wrap;
-  }
-  .contact-line a{overflow-wrap:anywhere;}
-  .contact-line .k{color:var(--ink-soft);font-size:13px;font-family:var(--font-body);}
-  .contact-line a{text-decoration:none;font-weight:600;}
-  .contact-line a:hover{color:var(--blue-bright);}
-
-  /* ---- lead form ---- */
-  .lead-form{display:flex;flex-direction:column;gap:22px;max-width:640px;}
-  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
-  @media (max-width:560px){.form-row{grid-template-columns:1fr;}}
-  .field{display:flex;flex-direction:column;gap:7px;}
-  .field label{font-size:13px;font-weight:600;color:var(--ink-soft);}
-  .field .opt{font-weight:400;opacity:0.85;}
-  .field input,.field select,.field textarea{
-    background:var(--paper-raised);border:1px solid var(--field-edge);color:var(--ink);
-    padding:11px 12px;min-height:44px;caret-color:var(--gold-bright);border-radius:3px;font:inherit;font-size:14.5px;
-  }
-  .field textarea{resize:vertical;min-height:96px;}
-  .field input:focus,.field select:focus,.field textarea:focus{
-    outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue);
-  }
-  .form-foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
-  .form-note{font-size:12.5px;max-width:36ch;}
-
-  footer{padding:28px 0 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--ink-soft);}
-
-  .reveal{opacity:1;transform:none;}
-</style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -338,23 +116,23 @@
       </div>
       <div class="ledger">
         <div class="ledger-row">
-          <h3>Healthcare</h3>
+          <h3><a href="/healthcare-staffing/">Healthcare</a></h3>
           <p class="lgloss">Clinical, technical, and facility roles for providers who can’t afford a slow hire.</p>
         </div>
         <div class="ledger-row">
-          <h3>Professional &amp; Customer Service</h3>
+          <h3><a href="/professional-customer-service-staffing/">Professional &amp; Customer Service</a></h3>
           <p class="lgloss">Administrative, operations, customer service, and specialist roles supporting client-facing teams.</p>
         </div>
         <div class="ledger-row">
-          <h3>Engineering &amp; IT</h3>
+          <h3><a href="/engineering-it-staffing/">Engineering &amp; IT</a></h3>
           <p class="lgloss">Technical talent for infrastructure, systems, and engineering teams.</p>
         </div>
         <div class="ledger-row">
-          <h3>Manufacturing</h3>
+          <h3><a href="/manufacturing-staffing/">Manufacturing</a></h3>
           <p class="lgloss">Skilled trades and production leadership, from the floor to the plant manager’s office.</p>
         </div>
         <div class="ledger-row">
-          <h3>Construction</h3>
+          <h3><a href="/construction-staffing/">Construction</a></h3>
           <p class="lgloss">Field and project staffing matched to schedule, trade, and site requirements.</p>
         </div>
       </div>
@@ -467,7 +245,7 @@
             <td><span class="tag">Engineering</span></td>
           </tr>
           <tr>
-            <td class="role-title">CNC Programmer</td>
+            <td class="role-title"><a href="/cnc-programmer-staffing/">CNC Programmer</a></td>
             <td>Rochester, NY</td>
             <td><span class="tag">Manufacturing</span></td>
           </tr>
@@ -498,6 +276,7 @@
 
 <footer class="wrap">
   <div class="foot-logo"><img src="pmb-logo-slogan.png" alt="PMB Talent Partners: Empowering your workforce, elevating your success" width="260" height="79" loading="lazy"></div>
+  <nav class="foot-links" aria-label="Staffing pages"><a href="/healthcare-staffing/">Healthcare staffing</a><a href="/professional-customer-service-staffing/">Professional and customer service staffing</a><a href="/engineering-it-staffing/">Engineering and IT staffing</a><a href="/manufacturing-staffing/">Manufacturing staffing</a><a href="/construction-staffing/">Construction staffing</a><a href="/cnc-programmer-staffing/">CNC Programmer staffing</a><a href="/welder-staffing/">Welder staffing</a></nav>
   <span>© <span id="year">2026</span> PMB Talent Partners · Minority-Owned Business</span>
   <span>Direct hire, contract and contract-to-hire staffing</span>
   <p style="margin-top:10px;font-size:13px;max-width:70ch;">PMB Talent Partners is an Equal Opportunity Employer. All qualified applicants receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, age, disability, veteran status, or any other characteristic protected by law.</p>
