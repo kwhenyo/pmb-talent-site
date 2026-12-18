@@ -22,6 +22,8 @@
     --font-display:"Fraunces", Georgia, serif;
     --font-mono:"IBM Plex Mono", ui-monospace, monospace;
     --field-edge:#8a7d5c;
+    --glow:rgba(201,162,39,.16);
+    --grid-tint:rgba(201,162,39,.05);
     color-scheme:dark;
   }
 
@@ -249,3 +251,25 @@
   .foot-links a{color:var(--ink-soft);}
   .foot-links a:hover{color:var(--ink);}
 
+
+  /* ---- premium look (matches the knhdigital.com premium pass) ---- */
+  .hero,.page-hero{
+    background:
+      radial-gradient(760px 420px at 88% 12%,var(--glow),transparent 60%),
+      linear-gradient(var(--grid-tint) 1px,transparent 1px) 0 0/48px 48px,
+      linear-gradient(90deg,var(--grid-tint) 1px,transparent 1px) 0 0/48px 48px,
+      var(--paper);
+  }
+  .hero{padding:96px 0 80px;}
+  .page-hero{padding:88px 0 72px;}
+  @media (max-width:720px){.hero{padding:56px 0 48px;}.page-hero{padding:56px 0 48px;}}
+  .stat-rail{border-top:none;gap:16px;}
+  .stat{border-bottom:none;border-left:2px solid var(--gold);padding:4px 0 4px 16px;justify-content:flex-start;align-items:center;gap:20px;}
+  .stat .n{font-size:32px;min-width:76px;}
+  .stat .l{font-size:13px;text-align:left;max-width:30ch;}
+  .service{transition:background-color .2s,box-shadow .2s;box-shadow:inset 0 2px 0 transparent;}
+  .service:hover{background:var(--paper-raised);box-shadow:inset 0 2px 0 var(--gold);}
+  .svc-icon{color:var(--gold);line-height:0;}
+  .svc-icon svg{width:28px;height:28px;}
+  .band-gold{background:radial-gradient(600px 300px at 90% 50%,var(--glow),transparent 65%),var(--paper-raised);}
+  @media (prefers-reduced-motion:reduce){.service{transition:none;}}
